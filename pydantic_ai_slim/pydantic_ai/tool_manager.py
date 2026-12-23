@@ -360,9 +360,7 @@ def _json_types(property_schema: Any) -> set[str]:
         if not isinstance(option, dict):
             return set()
         type_ = option.get('type')
-        if isinstance(type_, str):
-            if not type_:
-                return set()
+        if isinstance(type_, str) and type_:
             types.add(type_)
         elif isinstance(type_, list) and type_ and all(isinstance(item, str) and item for item in type_):
             types.update(type_)

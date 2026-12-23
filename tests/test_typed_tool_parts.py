@@ -1035,6 +1035,22 @@ async def test_a_run_refuses_a_tool_whose_return_type_does_not_fit_its_kind(func
             {'type': 'object', 'properties': {'in_stock': {'type': 5}}, 'required': ['in_stock']},
             id='type is neither a string nor a list',
         ),
+        pytest.param(
+            {'type': 'object', 'properties': True, 'required': ['in_stock']},
+            id='properties is not an object',
+        ),
+        pytest.param(
+            {'type': 'object', 'properties': {'in_stock': {'type': 'boolean'}}, 'required': ['in_stock', 5]},
+            id='required contains a non-string',
+        ),
+        pytest.param(
+            {'type': 'object', 'properties': {'in_stock': {'anyOf': []}}, 'required': ['in_stock']},
+            id='anyOf is an empty list',
+        ),
+        pytest.param(
+            {'type': 'object', 'properties': {'in_stock': {'type': ''}}, 'required': ['in_stock']},
+            id='type is an empty string',
+        ),
     ],
 )
 async def test_unreadable_return_schema_parts_are_left_unchecked(return_schema: dict[str, Any]) -> None:
